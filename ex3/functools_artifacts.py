@@ -5,7 +5,7 @@ from operator import add, mul
 from time import sleep
 
 
-OPERATIONS: dict[str, str] = {
+OPERATIONS: dict[str, Any] = {
     "Add": add,
     "Multiply": mul,
     "Max": max,
@@ -24,23 +24,56 @@ def spell_reducer(spells: list[int], operation: str) -> int:
         return 0
     elif not all(isinstance(spell, int) for spell in spells):
         raise TypeError("Invalid spells")
-    elif operation in OPERATIONS:
-        return functools.reduce(OPERATIONS[operation], spells)
+    elif operation.capitalize() in OPERATIONS:
+        return functools.reduce(OPERATIONS[operation.capitalize()], spells)
     else:
         raise ValueError("Unrecognized operation!")
 
 
 def partial_enchanter(base_enchantment: Callable) -> dict[str, Callable]:
-    partial_enchantment = functools.partial(50, "Dark", base_enchantment)
-    return {"Dark Power": partial_enchantment}
+    partial_dark = functools.partial(base_enchantment, power=50, element="Dark")
+    partial_light = functools.partial(base_enchantment, power=50, element="Light")
+    partial_neutral = functools.partial(base_enchantment, power=50, element="Neutral")
+    return {
+        "Dark Power": partial_dark,
+        "Neutral Power": partial_neutral,
+        "Light Power": partial_light
+        }
 
 
 def memoized_fibonacci(n: int) -> int:
-    pass
+    print(f"Storing the value: F({n})")
+    if n == 0:
+        return 0
+    elif n == 1:
+        return 1
+    else:
+        sleep(0.1)
+        return memoized_fibonacci(n - 1) + memoized_fibonacci(n - 2)
 
 
 def spell_dispatcher() -> Callable[[Any], str]:
-    pass
+    def dispatcher(arg: Any) -> str:
+        return "Unknown spell type"
+    dispatcher = functools.singledispatch(dispatcher)
+    dispatcher.register(int, spell_damage)
+    dispatcher.register(str, enchantment)
+    dispatcher.register(list, multicast)
+    return dispatcher
+
+# generic function additions
+def spell_damage(power: int) -> str: 
+    return f"Damage spell: {power} damage"
+
+
+def enchantment(spell: str) -> str: 
+    return f"Enchantment: {spell}"
+
+
+def multicast(l_spells: list) -> str: 
+    return f"Multi-cast: {len(l_spells)} spells"
+
+
 
 if __name__ == "__main__":
     print("Testing spell reducer funtion...\n")
@@ -67,6 +100,43 @@ if __name__ == "__main__":
         print("\n=== SUCCESS ===")
     #testar quando falha
     print()
+    sleep(0.5)
     print("Testing partial enchantment function...")
-    grimoire: dict = partial_enchanter(base__enchantment)
-    print(grimoire("Human"))
+    sleep(0.5)
+    item: str = "Shield"
+    grimoire: dict[str, Callable] = partial_enchanter(base__enchantment)
+    print("Testing power")
+    sleep(0.2)
+    print(grimoire["Dark Power"](target=item))
+    sleep(0.2)
+    print("Testing power")
+    sleep(0.2)
+    print(grimoire["Neutral Power"](target=item))
+    sleep(0.2)
+    print("Testing power")
+    sleep(0.2)
+    print(grimoire["Light Power"](target=item))
+    sleep(0.3)
+    print("\n=== SUCCESS ===")
+    print()
+    print("Testing cached fibbonacci\n")
+    memoized_fibonacci = functools.lru_cache(memoized_fibonacci)
+    print(f"Fib = {memoized_fibonacci(10)}")
+    print(f"\nTest cache status in a stored call\n")
+    print(f"Fib = {memoized_fibonacci(5)}")
+    print(f"\nTest updating cache\n")
+    print(f"Fib = {memoized_fibonacci(15)}")
+    print("Cache visualizer")
+    print(memoized_fibonacci.cache_info())
+    print("\n=== SUCCESS ===")
+    print()
+    dispatcher = spell_dispatcher()
+    print("Testing spell dispatcher function...")
+    testing_data: list[Any] = [
+        42,
+        "fireball",
+        [1, 2, 3],
+        None
+    ]
+    for input in testing_data:
+        print(dispatcher(input))

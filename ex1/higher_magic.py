@@ -76,7 +76,7 @@ def earth_wall(target: str, power: int) -> str:
 # main script
 if __name__ == "__main__":
     target: str = random.choice(list(TARGETS))
-    power: int = random.randint(40, 80)
+    power: int = random.randint(POWER_RANGE[0], POWER_RANGE[1])
     print("Testing spell_combiner function:")
     try:
         ice_fire_ball = spell_combiner(fireball, ice_spear)
