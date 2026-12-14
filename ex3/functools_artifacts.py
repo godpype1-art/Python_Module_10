@@ -61,6 +61,7 @@ def spell_dispatcher() -> Callable[[Any], str]:
     dispatcher.register(list, multicast)
     return dispatcher
 
+
 # generic function additions
 def spell_damage(power: int) -> str: 
     return f"Damage spell: {power} damage"
@@ -97,41 +98,51 @@ if __name__ == "__main__":
         print(f"UNEXPECTED EXCEPTION FOUND: {error}")
     else:
         sleep(0.3)
-        print("\n=== SUCCESS ===")
-    #testar quando falha
+        print("\n=== END ===")
     print()
     sleep(0.5)
     print("Testing partial enchantment function...")
     sleep(0.5)
-    item: str = "Shield"
-    grimoire: dict[str, Callable] = partial_enchanter(base__enchantment)
-    print("Testing power")
-    sleep(0.2)
-    print(grimoire["Dark Power"](target=item))
-    sleep(0.2)
-    print("Testing power")
-    sleep(0.2)
-    print(grimoire["Neutral Power"](target=item))
-    sleep(0.2)
-    print("Testing power")
-    sleep(0.2)
-    print(grimoire["Light Power"](target=item))
-    sleep(0.3)
-    print("\n=== SUCCESS ===")
+    item: list[str] = [
+        "Shield",
+        "Sword",
+        "Helmet"
+        ]
+    try:
+        grimoire: dict[str, Callable] = partial_enchanter(base__enchantment)
+        print("Testing Dark Power")
+        sleep(0.2)
+        print(grimoire["Dark Power"](target=item[0]))
+        sleep(0.2)
+        print("Testing Neutral Power")
+        sleep(0.2)
+        print(grimoire["Neutral Power"](target=item[1]))
+        sleep(0.2)
+        print("Testing Light Power")
+        sleep(0.2)
+        print(grimoire["Light Power"](target=item[2]))
+        sleep(0.3)
+        print("\n=== SUCCESS ===")
+    except Exception as error:
+        print(error)
     print()
     print("Testing cached fibbonacci\n")
-    memoized_fibonacci = functools.lru_cache(memoized_fibonacci)
+    sleep(0.2)
+    memoized_fibonacci = functools.lru_cache(maxsize=None)(memoized_fibonacci)
     print(f"Fib = {memoized_fibonacci(10)}")
     print(f"\nTest cache status in a stored call\n")
+    sleep(0.2)
     print(f"Fib = {memoized_fibonacci(5)}")
     print(f"\nTest updating cache\n")
+    sleep(0.2)
     print(f"Fib = {memoized_fibonacci(15)}")
-    print("Cache visualizer")
+    print()
+    print("Cache visualizer:")
     print(memoized_fibonacci.cache_info())
     print("\n=== SUCCESS ===")
     print()
     dispatcher = spell_dispatcher()
-    print("Testing spell dispatcher function...")
+    print("Testing spell dispatcher function...\n")
     testing_data: list[Any] = [
         42,
         "fireball",
@@ -139,4 +150,5 @@ if __name__ == "__main__":
         None
     ]
     for input in testing_data:
+        sleep(0.3)
         print(dispatcher(input))
