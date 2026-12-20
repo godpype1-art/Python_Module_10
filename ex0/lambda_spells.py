@@ -1,28 +1,34 @@
+from time import sleep
+
+
 def artifact_sorter(artifacts: list[dict]) -> list[dict]:
-    sorter: list[dict] = sorted(artifacts, key= lambda art: art["power"])
-    return sorter
+    return sorted(artifacts, key=lambda art: art["power"])
+
 
 def power_filter(mages: list[dict], min_power: int) -> list[dict]:
-    filtered: list[dict] = list(filter(lambda m: m["power"] >= min_power, mages))
-    return filtered
+    return list(filter(lambda m: m["power"] >= min_power, mages))
+
 
 def spell_transformer(spells: list[str]) -> list[str]:
-    transformed: list[str] = list(map(lambda name: "* " + name + " *", spells))
-    return transformed
+    return list(map(lambda name: "* " + name + " *", spells))
+
 
 def mage_stats(mages: list[dict]) -> dict:
     result: dict = {}
-    high: dict = max(mages, key= lambda m: m["power"])
+    high: dict = max(mages, key=lambda m: m["power"])
     result["max_power"] = high["power"]
-    low: dict = min(mages, key= lambda m: m["power"])
+    low: dict = min(mages, key=lambda m: m["power"])
     result["min_power"] = low["power"]
-    average: float = round(sum(list(map(lambda m: m["power"], mages))) / len(mages), 2)
+    average: float = round(
+        sum(list(map(lambda m: m["power"], mages))) / len(mages), 2
+        )
     result["avg_power"] = average
     return result
 
 
-
 if __name__ == "__main__":
+    print("Welcome to the first year of Magic")
+    sleep(0.5)
     print()
     l_artifacts: list[dict] = [
         {
@@ -41,10 +47,39 @@ if __name__ == "__main__":
             "type": "Orb"
         }
     ]
-    print(f"List of artifacts: \n{l_artifacts}")
-    l_artifacts = artifact_sorter(l_artifacts)
-    print(f"Artifacts sorted by power: \n{l_artifacts}")
+    print("Artifact available for 1st years:")
     print()
+    for artifact in l_artifacts:
+        sleep(0.4)
+        for stat, value in artifact.items():
+            print(f"{stat}: {value}")
+        print()
+    sleep(0.3)
+    print("Sorting", end=" ", flush=True)
+    sleep(0.4)
+    print(".", end=" ", flush=True)
+    sleep(0.4)
+    print(".", end=" ", flush=True)
+    sleep(0.4)
+    print(".")
+    sleep(0.4)
+    l_artifacts = artifact_sorter(l_artifacts)
+    print("Artifacts sorted by power:")
+    sleep(0.1)
+    print()
+    for artifact in l_artifacts:
+        sleep(0.4)
+        for stat, value in artifact.items():
+            print(f"{stat}: {value}")
+        print()
+    sleep(0.2)
+    print("=== SORTED ===")
+    sleep(0.2)
+    print(
+        "",
+        "Presenting the new students:",
+        sep="\n"
+    )
     l_mages: list[dict] = [
         {
             "name": "Elren",
@@ -62,20 +97,71 @@ if __name__ == "__main__":
             "element": "Light"
         }
     ]
-    print(f"List of mages: \n{l_mages}")
+    print("List of mages:")
+    for mage in l_mages:
+        sleep(0.4)
+        for stat, value in mage.items():
+            print(f"{stat}: {value}")
+        print()
+    sleep(0.2)
+    print(
+        "Filtering Class A students (required 100 power)", end="", flush=True
+        )
+    sleep(0.2)
+    print(". ", end="", flush=True)
+    sleep(0.2)
+    print(". ", end="", flush=True)
+    sleep(0.2)
+    print(". ")
+    sleep(0.2)
     l_filtered_mages: list[dict] = power_filter(l_mages, 100)
-    print(f"Filtered list of mages by power >= 100")
-    print(l_filtered_mages)
+    print("Filtered list of mages by power >= 100")
     print()
+    for mage in l_filtered_mages:
+        sleep(0.4)
+        for stat, value in mage.items():
+            print(f"{stat}: {value}")
+        print()
+    sleep(0.3)
+    print("=== CONGRATZ ===")
+    print()
+    sleep(0.2)
+    print("Transforming available spells")
+    sleep(0.5)
     l_spells: list[str] = [
         "Fire Ball",
         "Heal",
         "Ice Spear"
     ]
-    print(f"List of spells: \n {l_spells}")
+    print("List of spells:\n")
+    for spell in l_spells:
+        sleep(0.3)
+        print(spell)
+        print()
     l_spells = spell_transformer(l_spells)
-    print(f"List of processable spells: \n{l_spells}")
+    sleep(0.2)
+    print("List of processable spells:")
+    for spell in l_spells:
+        sleep(0.3)
+        print(spell)
+        print()
     print()
-    print("Calculate mage stats:")
+    print("Calculating new mages's stats", end="")
+    sleep(0.2)
+    print(". ", end="", flush=True)
+    sleep(0.2)
+    print(". ", end="", flush=True)
+    sleep(0.2)
+    print(". ", flush=True)
+    sleep(0.2)
     stats: dict = mage_stats(l_mages)
-    print(stats)
+    print("\nStats:")
+    for stat, value in stats.items():
+        sleep(0.3)
+        print(f"{stat}", end="", flush=True)
+        sleep(0.2)
+        print(":", end="", flush=True)
+        sleep(0.2)
+        print(f" {value}", flush=True)
+    sleep(0.2)
+    print("\n=== SUCCESS ===")

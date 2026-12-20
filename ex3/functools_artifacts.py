@@ -13,12 +13,14 @@ OPERATIONS: dict[str, Any] = {
 }
 
 
+# Skeleton function for the partial versions
 def base__enchantment(power: int, element: str, target: str) -> str:
     return (
         f"Enchantment: power = {power}, element = {element}, target = {target}"
         )
 
 
+# Joins the values in the list in signle value through the operation given
 def spell_reducer(spells: list[int], operation: str) -> int:
     if not spells:
         return 0
@@ -30,10 +32,17 @@ def spell_reducer(spells: list[int], operation: str) -> int:
         raise ValueError("Unrecognized operation!")
 
 
+# Partially implements versions of the skeleton function and returns them
 def partial_enchanter(base_enchantment: Callable) -> dict[str, Callable]:
-    partial_dark = functools.partial(base_enchantment, power=50, element="Dark")
-    partial_light = functools.partial(base_enchantment, power=50, element="Light")
-    partial_neutral = functools.partial(base_enchantment, power=50, element="Neutral")
+    partial_dark = functools.partial(
+        base_enchantment, power=50, element="Dark"
+        )
+    partial_light = functools.partial(
+        base_enchantment, power=50, element="Light"
+        )
+    partial_neutral = functools.partial(
+        base_enchantment, power=50, element="Neutral"
+        )
     return {
         "Dark Power": partial_dark,
         "Neutral Power": partial_neutral,
@@ -41,6 +50,7 @@ def partial_enchanter(base_enchantment: Callable) -> dict[str, Callable]:
         }
 
 
+# Creates cache for the Fibonacci sequence
 def memoized_fibonacci(n: int) -> int:
     print(f"Storing the value: F({n})")
     if n == 0:
@@ -52,6 +62,7 @@ def memoized_fibonacci(n: int) -> int:
         return memoized_fibonacci(n - 1) + memoized_fibonacci(n - 2)
 
 
+# Define a base function and make it a generic function
 def spell_dispatcher() -> Callable[[Any], str]:
     def dispatcher(arg: Any) -> str:
         return "Unknown spell type"
@@ -63,17 +74,16 @@ def spell_dispatcher() -> Callable[[Any], str]:
 
 
 # generic function additions
-def spell_damage(power: int) -> str: 
+def spell_damage(power: int) -> str:
     return f"Damage spell: {power} damage"
 
 
-def enchantment(spell: str) -> str: 
+def enchantment(spell: str) -> str:
     return f"Enchantment: {spell}"
 
 
-def multicast(l_spells: list) -> str: 
+def multicast(l_spells: list) -> str:
     return f"Multi-cast: {len(l_spells)} spells"
-
 
 
 if __name__ == "__main__":
@@ -130,10 +140,10 @@ if __name__ == "__main__":
     sleep(0.2)
     memoized_fibonacci = functools.lru_cache(maxsize=None)(memoized_fibonacci)
     print(f"Fib = {memoized_fibonacci(10)}")
-    print(f"\nTest cache status in a stored call\n")
+    print("\nTest cache status in a stored call\n")
     sleep(0.2)
     print(f"Fib = {memoized_fibonacci(5)}")
-    print(f"\nTest updating cache\n")
+    print("\nTest updating cache\n")
     sleep(0.2)
     print(f"Fib = {memoized_fibonacci(15)}")
     print()

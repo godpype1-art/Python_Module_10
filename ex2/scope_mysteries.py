@@ -1,19 +1,22 @@
 from collections.abc import Callable
 from typing import Any
+from time import sleep
 import random
 
 
 ENCHANTMENTS: list[str] = [
-    "Absolute ",
-    "Demonic ",
-    "Holy ",
-    "Rejuvenating ",
-    "Corrupted "
+    "Absolute",
+    "Demonic",
+    "Holy",
+    "Rejuvenating",
+    "Corrupted"
 ]
 
 
-def mage_counter() -> Callable:
+# Creates a counter function
+def mage_counter() -> Callable[[], int]:
     count: int = 0
+
     def counter() -> int:
         nonlocal count
         count += 1
@@ -21,7 +24,8 @@ def mage_counter() -> Callable:
     return counter
 
 
-def spell_accumulator(initial_power: int) -> Callable:
+# Creates a function that adds a value each call
+def spell_accumulator(initial_power: int) -> Callable[[int], int]:
     def accumulator(power: int) -> int:
         nonlocal initial_power
         initial_power += power
@@ -29,21 +33,24 @@ def spell_accumulator(initial_power: int) -> Callable:
     return accumulator
 
 
-def enchantment_factory(enchantment_type: str) -> Callable:
+# Creates a function that adds a str to the beginning
+def enchantment_factory(enchantment_type: str) -> Callable[[str], str]:
     def enchanter(item: str) -> str:
         nonlocal enchantment_type
+        enchantment_type += " "
         return enchantment_type + item
     return enchanter
 
 
+# Creates a small memory managment system
 def memory_vault() -> dict[str, Callable]:
-    memory: dict = {}
+    memory: dict[Any, Any] = {}
+
     def store(key: Any, value: Any) -> str:
-        nonlocal memory
         memory[key] = value
         return f"Store '{key}' = {value}"
-    def recall(key: Any) -> str:
-        nonlocal memory
+
+    def recall(key: Any) -> Any:
         if key in memory:
             return memory[key]
         else:
@@ -52,6 +59,8 @@ def memory_vault() -> dict[str, Callable]:
 
 
 if __name__ == "__main__":
+    print("== Magic Workshop ==")
+    sleep(0.5)
     mages = mage_counter()
     l_mages: list[dict] = [
         {
@@ -72,10 +81,13 @@ if __name__ == "__main__":
     ]
     print()
     print("Testing mage counter")
+    sleep(0.3)
     print(f"Number of mages {len(l_mages)}")
+    sleep(0.3)
     for mage in l_mages:
         print(f"Mage detected: Call {mages()} - {mage["name"]}")
-        
+        sleep(0.3)
+
     print()
     artifacts = mage_counter()
     l_artifacts: list[dict] = [
@@ -96,39 +108,57 @@ if __name__ == "__main__":
         }
     ]
     print("Testing artifact counter")
+    sleep(0.3)
     print(f"Number of artifacts {len(l_artifacts)}")
+    sleep(0.3)
     for artifact in l_artifacts:
-        print(f"Mage detected: Call {artifacts()} - {artifact["name"]}")
+        print(f"Artifact detected: Call {artifacts()} - {artifact["name"]}")
+        sleep(0.3)
     print()
-    print("Calling mages twice and artifacts one to test independency")
+    print("Calling mages twice and artifacts once to test independency")
+    sleep(0.3)
     mages()
     print(f"Mage counter: {mages()}")
     print(f"Artifact counter: {artifacts()}")
+    sleep(0.3)
     print()
     print("=== SUCCESS ===")
+    sleep(0.2)
     print("\n")
     testing_power: int = 100
     adder_1: int = 30
     adder_2: int = 50
-    power_accumulator = spell_accumulator(testing_power)
+    power_acc = spell_accumulator(testing_power)
     print("Testing the spell accumulator")
-    print(f"Base: {testing_power}, add: {adder_1} = {power_accumulator(adder_1)}")
-    print(f"Base: {testing_power}, add: {adder_2} = {power_accumulator(adder_2)}")
+    sleep(0.5)
+    print(f"Base: {testing_power}, add: {adder_1} = {power_acc(adder_1)}")
+    sleep(0.3)
+    print(f"Base: {testing_power}, add: {adder_2} = {power_acc(adder_2)}")
+    sleep(0.3)
     print()
     print("=== SUCCESS ===")
+    sleep(0.2)
     print("\n")
     print("Testing enchating factory")
+    sleep(0.2)
     for artifact in l_artifacts:
         enchanter = enchantment_factory(random.choice(ENCHANTMENTS))
-        print(f"Enchanting {artifact['name']} ---> {enchanter(artifact['name'])}")
+        print(
+            f"Enchanting {artifact['name']} --> {enchanter(artifact['name'])}"
+            )
+        sleep(0.3)
     print()
     print("=== SUCCESS ===")
+    sleep(0.2)
     print("\n")
     print("Testing memory vault")
+    sleep(0.5)
     memory = memory_vault()
     print(memory["store"]("secret", 42))
+    sleep(0.3)
     print(f"Recall 'secret' : {memory['recall']('secret')}")
+    sleep(0.3)
     print(f"Recall 'unknown' : {memory['recall']('unknown')}")
+    sleep(0.3)
     print()
     print("=== SUCCESS ===")
-
