@@ -85,7 +85,7 @@ if __name__ == "__main__":
     print(f"Number of mages {len(l_mages)}")
     sleep(0.3)
     for mage in l_mages:
-        print(f"Mage detected: Call {mages()} - {mage["name"]}")
+        print(f"Mage detected: Call {mages()} - {mage['name']}")
         sleep(0.3)
 
     print()
@@ -112,7 +112,7 @@ if __name__ == "__main__":
     print(f"Number of artifacts {len(l_artifacts)}")
     sleep(0.3)
     for artifact in l_artifacts:
-        print(f"Artifact detected: Call {artifacts()} - {artifact["name"]}")
+        print(f"Artifact detected: Call {artifacts()} - {artifact['name']}")
         sleep(0.3)
     print()
     print("Calling mages twice and artifacts once to test independency")

@@ -127,7 +127,7 @@ if __name__ == "__main__":
     try:
         ice_fire_spell = spell_combiner(fireball, ice_spear)
         spell = ice_fire_spell(target, power)
-        print(f"Spell combined: {spell[0] + " and " + spell[1]}")
+        print(f"Spell combined: {spell[0] + ' and ' + spell[1]}")
     except TypeError as error:
         print(error)
     except Exception as error:

@@ -127,10 +127,14 @@ if __name__ == "__main__":
     mage_guild = MageGuild()
     print("Testing spell timer...\n")
     sleep(0.5)
-    timed_fireball = spell_timer(fireball)
-    print(f"Result: {timed_fireball()}")
-    print()
-    print("Testing metadata")
+    try:
+        timed_fireball = spell_timer(fireball)
+        print(f"Result: {timed_fireball()}")
+    except Exception as error:
+        print(error)
+    else:
+        print()
+        print("Testing metadata")
     sleep(0.2)
     print(fireball.__name__)
     print(fireball.__doc__)
@@ -140,21 +144,29 @@ if __name__ == "__main__":
     sleep(0.1)
     print("Testing power validator in a standalone function...\n")
     sleep(0.5)
-    lightning_valid = power_validator(50)(lightning)
-    print(lightning_valid(random.randint(40, 60)))
-    print(f"Metadata:{lightning_valid.__name__}")
-    print()
-    sleep(0.2)
-    print("=== SUCCESS ===")
+    try:
+        lightning_valid = power_validator(50)(lightning)
+        print(lightning_valid(random.randint(40, 60)))
+    except Exception as error:
+        print(error)
+    else:
+        print(f"Metadata:{lightning_valid.__name__}")
+        print()
+        sleep(0.2)
+        print("=== SUCCESS ===")
     sleep(0.1)
     print()
     print("Testing retry spell function...\n")
     sleep(0.5)
-    retry_ice = retry_spell(3)(ice_spear)
-    print(retry_ice())
-    print()
-    sleep(0.2)
-    print("=== SUCCESS ===")
+    try:
+        retry_ice = retry_spell(3)(ice_spear)
+        print(retry_ice())
+    except Exception as error:
+        print(error)
+    else:
+        print()
+        sleep(0.2)
+        print("=== SUCCESS ===")
     print()
     sleep(0.1)
     print("Testing mage guild")
@@ -179,11 +191,9 @@ if __name__ == "__main__":
     ]
     for mage in l_mages:
         print(
-            f"{mage["name"]}: "
-            f"{
-                'VALID' if mage_guild.validate_mage_name(mage["name"])
-                else 'INVALID'
-                }"
+            f"{mage['name']}:",
+            'VALID' if mage_guild.validate_mage_name(mage['name'])
+            else 'INVALID'
             )
         print(
             mage_guild.cast_spell(

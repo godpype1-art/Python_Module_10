@@ -20,7 +20,7 @@ def base__enchantment(power: int, element: str, target: str) -> str:
         )
 
 
-# Joins the values in the list in signle value through the operation given
+# Joins the values in the list in single value through the operation given
 def spell_reducer(spells: list[int], operation: str) -> int:
     if not spells:
         return 0
@@ -34,6 +34,8 @@ def spell_reducer(spells: list[int], operation: str) -> int:
 
 # Partially implements versions of the skeleton function and returns them
 def partial_enchanter(base_enchantment: Callable) -> dict[str, Callable]:
+    if not callable(base_enchantment):
+        raise TypeError("Partial enchanter receives a Callable")
     partial_dark = functools.partial(
         base_enchantment, power=50, element="Dark"
         )

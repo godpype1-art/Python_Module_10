@@ -63,17 +63,21 @@ if __name__ == "__main__":
     sleep(0.4)
     print(".")
     sleep(0.4)
-    l_artifacts = artifact_sorter(l_artifacts)
-    print("Artifacts sorted by power:")
-    sleep(0.1)
-    print()
-    for artifact in l_artifacts:
-        sleep(0.4)
-        for stat, value in artifact.items():
-            print(f"{stat}: {value}")
+    try:
+        l_artifacts = artifact_sorter(l_artifacts)
+    except Exception as error:
+        print(error)
+    else:
+        print("Artifacts sorted by power:")
+        sleep(0.1)
         print()
-    sleep(0.2)
-    print("=== SORTED ===")
+        for artifact in l_artifacts:
+            sleep(0.4)
+            for stat, value in artifact.items():
+                print(f"{stat}: {value}")
+            print()
+        sleep(0.2)
+        print("=== SORTED ===")
     sleep(0.2)
     print(
         "",
@@ -114,16 +118,20 @@ if __name__ == "__main__":
     sleep(0.2)
     print(". ")
     sleep(0.2)
-    l_filtered_mages: list[dict] = power_filter(l_mages, 100)
-    print("Filtered list of mages by power >= 100")
-    print()
-    for mage in l_filtered_mages:
-        sleep(0.4)
-        for stat, value in mage.items():
-            print(f"{stat}: {value}")
+    try:
+        l_filtered_mages: list[dict] = power_filter(l_mages, 100)
+    except Exception as error:
+        print(error)
+    else:
+        print("Filtered list of mages by power >= 100")
         print()
-    sleep(0.3)
-    print("=== CONGRATZ ===")
+        for mage in l_filtered_mages:
+            sleep(0.4)
+            for stat, value in mage.items():
+                print(f"{stat}: {value}")
+            print()
+        sleep(0.3)
+        print("=== CONGRATZ ===")
     print()
     sleep(0.2)
     print("Transforming available spells")
