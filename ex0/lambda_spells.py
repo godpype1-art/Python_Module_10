@@ -2,7 +2,7 @@ from time import sleep
 
 
 def artifact_sorter(artifacts: list[dict]) -> list[dict]:
-    return sorted(artifacts, key=lambda art: art["power"])
+    return sorted(artifacts, key=lambda art: art["power"], reverse=True)
 
 
 def power_filter(mages: list[dict], min_power: int) -> list[dict]:
